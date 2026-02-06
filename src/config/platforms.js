@@ -66,6 +66,11 @@
  * - `fdroid` - F-Droid Android apps (f-droid.org)
  * - `jenkins` - Jenkins plugins (updates.jenkins.io)
  *
+ * **MongoDB Resources:**
+ * - `mongodb` - MongoDB Download Center (fastdl.mongodb.org)
+ * - `mongodb-repo` - MongoDB Package Repository (repo.mongodb.org)
+ * - `mongodb-atlas` - MongoDB Atlas Cloud (cloud.mongodb.com)
+ *
  * **AI Inference Providers (prefix: ip-):**
  * - `ip-openai` - OpenAI API
  * - `ip-anthropic` - Claude API
@@ -173,6 +178,11 @@ export const PLATFORMS = {
   arxiv: 'https://arxiv.org',
   fdroid: 'https://f-droid.org',
   jenkins: 'https://updates.jenkins.io',
+
+  // MongoDB Resources
+  mongodb: 'https://fastdl.mongodb.org',
+  'mongodb-repo': 'https://repo.mongodb.org',
+  'mongodb-atlas': 'https://cloud.mongodb.com',
 
   // AI Inference Providers
   'ip-openai': 'https://api.openai.com',

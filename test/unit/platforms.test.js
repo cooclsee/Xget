@@ -359,6 +359,67 @@ describe('Platform Configuration', () => {
     });
   });
 
+  describe('MongoDB Resources Support', () => {
+    it('should have all MongoDB resources defined', () => {
+      const mongodbResources = ['mongodb', 'mongodb-repo', 'mongodb-atlas'];
+
+      mongodbResources.forEach(resource => {
+        expect(PLATFORMS).toHaveProperty(resource);
+        expect(PLATFORMS[resource]).toBeDefined();
+        expect(typeof PLATFORMS[resource]).toBe('string');
+        expect(PLATFORMS[resource]).toMatch(/^https:\/\/.+/);
+      });
+    });
+
+    it('should have correct MongoDB base URLs', () => {
+      expect(PLATFORMS.mongodb).toBe('https://fastdl.mongodb.org');
+      expect(PLATFORMS['mongodb-repo']).toBe('https://repo.mongodb.org');
+      expect(PLATFORMS['mongodb-atlas']).toBe('https://cloud.mongodb.com');
+    });
+
+    it('should transform MongoDB paths correctly', () => {
+      expect(transformPath('/mongodb/linux/mongodb-linux-x86_64-ubuntu2204-7.0.0.tgz', 'mongodb')).toBe(
+        '/linux/mongodb-linux-x86_64-ubuntu2204-7.0.0.tgz'
+      );
+
+      expect(
+        transformPath('/mongodb/repo/apt/ubuntu/dists/jammy/mongodb-org/7.0/multiverse/binary-amd64/Packages', 'mongodb-repo')
+      ).toBe('/apt/ubuntu/dists/jammy/mongodb-org/7.0/multiverse/binary-amd64/Packages');
+
+      expect(transformPath('/mongodb/atlas/api/atlas/v2/groups', 'mongodb-atlas')).toBe(
+        '/api/atlas/v2/groups'
+      );
+    });
+
+    it('should construct valid URLs for MongoDB resources', () => {
+      const testCases = [
+        {
+          resource: 'mongodb',
+          path: '/mongodb/linux/mongodb-linux-x86_64-ubuntu2204-7.0.0.tgz',
+          expectedUrl: 'https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2204-7.0.0.tgz'
+        },
+        {
+          resource: 'mongodb-repo',
+          path: '/mongodb/repo/apt/ubuntu/dists/jammy/mongodb-org/7.0/multiverse/binary-amd64/Packages',
+          expectedUrl:
+            'https://repo.mongodb.org/apt/ubuntu/dists/jammy/mongodb-org/7.0/multiverse/binary-amd64/Packages'
+        },
+        {
+          resource: 'mongodb-atlas',
+          path: '/mongodb/atlas/api/atlas/v2/groups',
+          expectedUrl: 'https://cloud.mongodb.com/api/atlas/v2/groups'
+        }
+      ];
+
+      testCases.forEach(({ resource, path, expectedUrl }) => {
+        const transformedPath = transformPath(path, resource);
+        const fullUrl = PLATFORMS[resource] + transformedPath;
+        expect(fullUrl).toBe(expectedUrl);
+        expect(() => new URL(fullUrl)).not.toThrow();
+      });
+    });
+  });
+
   describe('AI Inference Providers Support', () => {
     it('should have all major AI inference providers defined', () => {
       const aiProviders = [
